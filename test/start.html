@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>T1 - Link extraction, normalization and exclusion</title>
+  <!-- No 36: not an <a> tag, must not be retrieved -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body id="top">
+<h1>T1 - Link extraction, normalization and exclusion</h1>
+<p>Test page for the bulk import from internal links (sheet "Test Pages (EN)", T1).
+Registered domain: https://nlminh1997.github.io. Start URL: https://nlminh1997.github.io/webTestHM/test/start.html.
+Preconditions: /registered/ is registered, /deleted/ was registered then deleted, no allowed parameters.
+Expected: 20 URLs (see the table at the bottom). The linked pages do not need to exist: they are never requested.</p>
+
+<ol>
+  <li><a href="/webTestHM/test/start.html">1. The start page itself</a></li>
+  <li><a href="/">2. Top page</a></li>
+  <li><a href="https://nlminh1997.github.io">3. Top page without a trailing slash</a></li>
+  <li><a href="/news">4. /news</a></li>
+  <li><a href="/news/">5. /news/</a></li>
+  <li><a href="/news/#section">6. /news/#section</a></li>
+  <li><a href="/dir/">7. /dir/</a></li>
+  <li><a href="/dir/index.html">8. /dir/index.html</a></li>
+  <li><a href="page2.html">9. Relative path page2.html (links to /page2-child/)</a></li>
+  <li><a href="../about/">10. Relative path ../about/</a></li>
+  <li><a href="/article?id=10&amp;utm_source=mail">11. /article?id=10&amp;utm_source=mail</a></li>
+  <li><a href="/article?id=20">12. /article?id=20</a></li>
+  <li><a href="/list?page=2">13. /list?page=2</a></li>
+  <li><a href="/list">14. /list</a></li>
+  <li><a href="/en/">15. /en/</a></li>
+  <li><a href="/tag/heatmap/">16. /tag/heatmap/</a></li>
+  <li><a href="/files/guide.pdf">17. /files/guide.pdf</a></li>
+  <li><a href="/not-found-page.html">18. /not-found-page.html (404)</a></li>
+  <li><a href="/old-page/">19. /old-page/ (would redirect to /new-page/; kept as written)</a></li>
+  <li><a href="/deleted/">20. /deleted/ (deleted from the URL list)</a></li>
+  <li><a href="/registered/">21. /registered/ (registered)</a></li>
+  <li><a href="/login">22. /login</a></li>
+  <li><a href="/cart/">23. /cart/</a></li>
+  <li><a href="/mypage/">24. /mypage/</a></li>
+  <li><a href="/search?q=a">25. /search?q=a</a></li>
+  <li><a href="https://www.nlminh1997.github.io/about/">26. Different www</a></li>
+  <li><a href="http://nlminh1997.github.io/contact/">27. Different http / https</a></li>
+  <li><a href="https://blog.nlminh1997.github.io/">28. Subdomain</a></li>
+  <li><a href="https://other-site.com/">29. External domain</a></li>
+  <li><a href="">30. Empty href</a></li>
+  <li><a href="#">31. # only</a></li>
+  <li><a href="#top">32. #top</a></li>
+  <li><a href="javascript:void(0)">33. javascript:</a></li>
+  <li><a href="mailto:info@example.com">34. mailto:</a></li>
+  <li><a href="tel:0312345678">35. tel:</a></li>
+  <li>
+    <!-- No 37: not an <a> tag, must not be retrieved -->
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" usemap="#map" width="10" height="10" alt="map">
+    <map name="map"><area shape="rect" coords="0,0,10,10" href="/map/" alt="37. area"></map>
+  </li>
+  <li id="js-slot">38. A link to /js-added/ is added here by JavaScript after load</li>
+</ol>
+
+<h2>Expected URLs (in this order)</h2>
+<pre>
+https://nlminh1997.github.io/webTestHM/test/start.html
+https://nlminh1997.github.io/
+https://nlminh1997.github.io/news
+https://nlminh1997.github.io/news/
+https://nlminh1997.github.io/dir/
+https://nlminh1997.github.io/dir/index.html
+https://nlminh1997.github.io/webTestHM/test/page2.html
+https://nlminh1997.github.io/webTestHM/about/
+https://nlminh1997.github.io/article
+https://nlminh1997.github.io/list
+https://nlminh1997.github.io/en/
+https://nlminh1997.github.io/tag/heatmap/
+https://nlminh1997.github.io/files/guide.pdf
+https://nlminh1997.github.io/not-found-page.html
+https://nlminh1997.github.io/old-page/
+https://nlminh1997.github.io/deleted/
+https://nlminh1997.github.io/login
+https://nlminh1997.github.io/cart/
+https://nlminh1997.github.io/mypage/
+https://nlminh1997.github.io/search
+</pre>
+
+<script>
+  // No 38: added after load, absent from the HTML that the server reads
+  var a = document.createElement("a");
+  a.href = "/js-added/";
+  a.textContent = " /js-added/";
+  document.getElementById("js-slot").appendChild(a);
+</script>
+</body>
+</html>
